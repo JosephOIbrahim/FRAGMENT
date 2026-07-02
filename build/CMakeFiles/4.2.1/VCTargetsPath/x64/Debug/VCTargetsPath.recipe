@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\Dev\fragment-harness-v2\.claude\worktrees\m1-harness-selftest\build\CMakeFiles\4.2.1\x64\Debug\VCTargetsPath</FullPath>
+      <FullPath>C:\Dev\fragment-harness-v2\.claude\worktrees\m2-vulkan-interop-spike\build\CMakeFiles\4.2.1\x64\Debug\VCTargetsPath</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

@@ -1,8 +1,6 @@
--- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
--- Configuring done (1.2s)
--- Generating done (0.1s)
--- Build files have been written to: C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build
-MSBuild version 18.3.0-preview-25570-20+708535641 for .NET Framework
-
-  hello_check.vcxproj -> C:\Dev\fragment-harness-v2\.claude\worktrees\m1-harness-selftest\build\RelWithDebInfo\hello_check.exe
-ROUNDTRIP_HASH=25f1b09c84a32817
+== [2] invariants ==
+== [3] locate binary ==
+== [4] nonce-keyed round-trip (seed=11598774395025982534, 1920x1080 UINT) ==
+cuda leg: ok
+ROUNDTRIP_HASH=964bc2da01a3942c
+== [5] validation layer scan ==

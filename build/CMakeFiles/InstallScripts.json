@@ -1,8 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/cmake_install.cmake",
-		"C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/verify/interop_roundtrip/cmake_install.cmake"
+		"C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

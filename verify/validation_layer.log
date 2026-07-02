@@ -1,0 +1,9 @@
+== [1] configure & build ==
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- Configuring done (1.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build
+MSBuild version 18.3.0-preview-25570-20+708535641 for .NET Framework
+
+  hello_check.vcxproj -> C:\Dev\fragment-harness-v2\.claude\worktrees\m2-vulkan-interop-spike\build\RelWithDebInfo\hello_check.exe
+  interop_roundtrip.vcxproj -> C:\Dev\fragment-harness-v2\.claude\worktrees\m2-vulkan-interop-spike\build\RelWithDebInfo\interop_roundtrip.exe

@@ -1,2 +1,2 @@
-C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/verify/interop_roundtrip/CMakeFiles/CheckCUDA/CMakeFiles/ALL_BUILD.dir
-C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/verify/interop_roundtrip/CMakeFiles/CheckCUDA/CMakeFiles/ZERO_CHECK.dir
+C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/verify/interop_roundtrip/CMakeFiles/CheckCUDA/CMakeFiles/ALL_BUILD.dir
+C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/verify/interop_roundtrip/CMakeFiles/CheckCUDA/CMakeFiles/ZERO_CHECK.dir

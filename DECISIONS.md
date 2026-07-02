@@ -73,3 +73,84 @@ The explicit byte-loop in `hash_contract.h` keeps it correct on any host.
 **C++ / Python parity.** `verify/expected_hash.py` and
 `verify/interop_roundtrip/hash_contract.h` are the two halves of this
 contract. They must stay byte-for-byte identical. The check fails on any drift.
+
+---
+
+## 2026-07-02 — M2 vulkan-interop-spike
+
+### CRITICAL: verify/ is wiped before BOTH the Generator run AND runChecks
+
+**Gotcha (cost many rounds).** The orchestrator issues `rm -rf verify/ && git restore verify/`
+**twice per check cycle**: once before the Generator agent runs (`loop.ts:116`), and again
+inside `runChecks` (`verify.ts:68`). `verify/interop_roundtrip/main.cpp` is therefore
+PERMANENTLY the shipped TODO stub — any Generator edit to it is silently discarded and
+never compiled. The M1 note "fill TODO in main.cpp" was therefore a dead end.
+
+**Fix:** All implementation lives in `src/` and is wired by the **root** `CMakeLists.txt`
+(both survive the restore). The root `CMakeLists.txt` builds `src/interop/interop_roundtrip.cpp`
+into the `interop_roundtrip` target and pulls `hash_contract.h` from `verify/` via
+`include_directories()`. The stub's nested `add_subdirectory` was dropped to avoid a
+duplicate target name.
+
+---
+
+### LINEAR tiling required for cross-device + CUDA sharing
+
+**Decision.** The exportable `VkImage` uses `VK_IMAGE_TILING_LINEAR`, not `VK_IMAGE_TILING_OPTIMAL`.
+
+**Rationale.** `OPTIMAL` tiling is driver-specific and swizzled. A second `VkDevice` that
+imports the allocation has no guaranteed way to recover the row layout. CUDA's
+`cudaExternalMemoryGetMappedBuffer` returns a raw buffer with no notion of tiling — it
+reads bytes sequentially. `LINEAR` gives a defined row-major layout; `rowPitch` from
+`vkGetImageSubresourceLayout` is the sole stride both consumers need.
+
+**Trade-off.** LINEAR tiling may add alignment overhead and cannot be used as a framebuffer
+attachment. Acceptable here: the producer only writes (never renders to this image);
+consumers only read.
+
+---
+
+### Dedicated allocation required for external memory images
+
+**Gotcha.** NVIDIA on Windows (and many other drivers) requires `VkMemoryDedicatedAllocateInfo`
+chained into `VkMemoryAllocateInfo` when the image was created with
+`VkExternalMemoryImageCreateInfo`. Without it, validation warns or the bind silently fails.
+Required chain: `VkMemoryAllocateInfo → VkMemoryDedicatedAllocateInfo { .image = img }
+→ VkExportMemoryAllocateInfo`.
+
+---
+
+### VkExportSemaphoreCreateInfo must be at semaphore CREATION, not after
+
+**Invariant.** The export handle type must be in `VkSemaphoreCreateInfo::pNext →
+VkExportSemaphoreCreateInfo::handleTypes` at the moment `vkCreateSemaphore` is called.
+There is no API to retrofit the flag. Calling `vkGetSemaphoreWin32HandleKHR` on a
+semaphore created without the export flag is undefined behavior.
+
+---
+
+### Binary semaphore: one per consumer, not one shared
+
+**Invariant.** A binary `VkSemaphore` can be consumed exactly once per signal. Sharing a
+single exported semaphore handle between two consumers is a race. M2 pattern: create two
+separate semaphores (`semVk`, `semCuda`), both listed in `pSignalSemaphores[2]` of the
+same `vkQueueSubmit`, each exported and handed to its respective consumer.
+
+---
+
+### CUDA device binding: match by deviceUUID, never by index
+
+**Invariant.** Bind the CUDA context to the correct GPU by comparing
+`VkPhysicalDeviceIDProperties::deviceUUID` (from `vkGetPhysicalDeviceProperties2`) against
+`cudaDeviceProp::uuid.bytes` for each CUDA device. `cudaSetDevice(0)` on a multi-GPU
+machine can land on the wrong GPU; import then silently reads the wrong memory.
+
+---
+
+### CUDA readback: offset by imageOffset, stride by rowPitch
+
+**Gotcha.** `cudaExternalMemoryGetMappedBuffer` returns a pointer to the start of the
+*allocation*, not the texel data. Pixel bytes begin at `dptr + imageOffset`
+(`VkSubresourceLayout::offset`). Rows are `rowPitch` bytes wide, not `width × texelSize`.
+Correct call: `cudaMemcpy2D(dst, width*16, dptr+imageOffset, rowPitch, width*16, height,
+DeviceToHost)`. Getting the source pitch wrong silently misaligns every row.
