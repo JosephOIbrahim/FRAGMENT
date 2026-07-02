@@ -48,3 +48,7 @@ device/queue indices. Verified green across seeds {0,1,42,large,random}; validat
   CMakeLists.txt). Editing anything under verify/ is silently discarded.
 - M3 check (verify/m3_check.sh) is a human-authored frontier exam and is not written yet.
 - The proven M2 standalone importer (src/interop) is the consumer M3 reuses as a separate process.
+
+## chassis graft (human intervention, 2026-07-02)
+- Real CarWash chassis copied VERBATIM from C:/Users/User/CARWASH/plugin/hdCarWash into src/hdCarWash/ (excluding agent-state file).
+- M3 restarts from this integration. The delegate MUST extend src/hdCarWash — the prior synthetic delegate (branch reference/m3-synthetic-round1) violated the extend-never-rewrite invariant and was quarantined.
