@@ -154,3 +154,32 @@ machine can land on the wrong GPU; import then silently reads the wrong memory.
 (`VkSubresourceLayout::offset`). Rows are `rowPitch` bytes wide, not `width × texelSize`.
 Correct call: `cudaMemcpy2D(dst, width*16, dptr+imageOffset, rowPitch, width*16, height,
 DeviceToHost)`. Getting the source pitch wrong silently misaligns every row.
+
+## M3 transport architecture (human-set, 2026-07-02, from production audit)
+These are standing decisions for m3+; the exam pins the ones it can check.
+- **GPU-side AOV production**: delegate renders to internal OPTIMAL targets, then
+  device-local copy-out to the shared LINEAR transport image. The chassis CPU
+  rasterizer/_CopyFramebufferToAOVs path is reference-only; never on the frame path.
+- **Resolution lock**: CarWashVulkanAllocator owns it — exportable images allocate
+  at the locked internal res (1080p now) regardless of viewport size. Never 6K.
+- **Allocate-once-reuse** per (AOV, slot); handles exported once, stable across
+  frames; generation counter bumps on re-allocate (new dims) → consumers re-handshake.
+- **Timeline semaphores** (core 1.2; CUDA-importable) for producer/consumer sync;
+  binary semaphores were an M2 spike simplification, not the architecture.
+- **NT handles** (VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_WIN32_BIT, never _KMT);
+  cross-process via OpenProcess + DuplicateHandle. Handshake schema_version=1
+  carries slot_count/row_pitch/image_offset; ring depth >1 is m5 territory.
+- **Layout discipline**: producer emits release barrier (family → EXTERNAL,
+  GENERAL); consumer acquires (EXTERNAL → family). Never transition from
+  UNDEFINED on imported images (content-discard is spec-legal).
+- **Readback = check-only**: vkCmdCopyImageToBuffer/vkMapMemory egress exists for
+  exams; nothing per-frame host-copies pixels on the cook path.
+- **No network, no ungated file I/O on the frame path**: comfyClient + the
+  C:/Temp debug ofstreams are quarantined reference. Gate any logging behind TF_DEBUG.
+- **RAII everywhere incl. CUDA** (unique-handle wrappers when the CUDA leg lands
+  at m4+); device selection stays queried; CUDA device = Vulkan UUID match or FAIL
+  (no index-0 fallback).
+- **Velocity AOV is new work** (chassis never writes motionVector): previous-frame
+  transforms retained at Sync, screen-space motion computed in the Vulkan pass.
+- Hydra ABI exemption: raw new/delete in Hd factory methods (Create*/Destroy*) is
+  API-mandated and exempt from the RAII rule.
