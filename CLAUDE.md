@@ -22,6 +22,8 @@ We do NOT compute light transport. Raw geometric buffers go straight to the AI c
 ## Verification contract v2 — how you are judged
 - **A deterministic script judges you, not a model.** The orchestrator restores `verify/` from a
   trusted snapshot before every check; editing it is wasted effort.
+- **Your implementation lives in `src/` and root `CMakeLists.txt`** — both survive the restore.
+  Files under `verify/` are wiped before every check cycle; stubs there are never compiled.
 - **Nonce-keyed:** the check injects a fresh `--seed`; your printed `ROUNDTRIP_HASH` must match an
   independent Python reference for that seed. The only way to pass is to actually move the bytes.
 - **Integer transport for integrity tests:** the test image is `VK_FORMAT_R32G32B32A32_UINT`

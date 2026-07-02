@@ -1,6 +1,6 @@
-^C:\DEV\FRAGMENT-HARNESS-V2\.CLAUDE\WORKTREES\M1-HARNESS-SELFTEST\BUILD\CMAKEFILES\6E3996868B06C015DAE9441C228BB9C8\GENERATE.STAMP.RULE
+^C:\DEV\FRAGMENT-HARNESS-V2\.CLAUDE\WORKTREES\M2-VULKAN-INTEROP-SPIKE\BUILD\CMAKEFILES\BA8A03059C23AA72189DF2525E35E99A\GENERATE.STAMP.RULE
 setlocal
-C:\Python314\Lib\site-packages\cmake\data\bin\cmake.exe -SC:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest -BC:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/fragment_carwash.slnx
+C:\Python314\Lib\site-packages\cmake\data\bin\cmake.exe -SC:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike -BC:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/fragment_carwash.slnx
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

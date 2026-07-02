@@ -1,2 +1,2 @@
 PlatformToolSet=v145:VCToolArchitecture=Native64Bit:VCToolsVersion=14.50.35717:VCServicingVersionCompilers=14.50.35721:TargetPlatformVersion=10.0.26100.0:
-Debug|x64|C:\Dev\fragment-harness-v2\.claude\worktrees\m1-harness-selftest\build\verify\interop_roundtrip\CMakeFiles\CheckCUDA\CMakeFiles\4.2.1\|
+Debug|x64|C:\Dev\fragment-harness-v2\.claude\worktrees\m2-vulkan-interop-spike\build\verify\interop_roundtrip\CMakeFiles\CheckCUDA\CMakeFiles\4.2.1\|

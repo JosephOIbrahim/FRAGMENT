@@ -1,4 +1,4 @@
-# Install script for directory: C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest
+# Install script for directory: C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -32,15 +32,10 @@ if(NOT DEFINED CMAKE_CROSSCOMPILING)
   set(CMAKE_CROSSCOMPILING "FALSE")
 endif()
 
-if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  # Include the install script for the subdirectory.
-  include("C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/verify/interop_roundtrip/cmake_install.cmake")
-endif()
-
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/install_local_manifest.txt"
+  file(WRITE "C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -56,6 +51,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

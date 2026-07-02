@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Dev\fragment-harness-v2\.claude\worktrees\m1-harness-selftest\build\verify\interop_roundtrip\CMakeFiles\CheckCUDA\CMakeFiles\78ac0171af559a9449df7524786c67ae\generate.stamp.rule">
+    <CustomBuild Include="C:\Dev\fragment-harness-v2\.claude\worktrees\m2-vulkan-interop-spike\build\verify\interop_roundtrip\CMakeFiles\CheckCUDA\CMakeFiles\251af83ad5e8122226833a0fdff9a740\generate.stamp.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{664ADA3A-DB42-39A6-8FB8-D6CDA7CB6239}</UniqueIdentifier>
+      <UniqueIdentifier>{FBFADC22-ACAD-334D-933D-281B2611F40E}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

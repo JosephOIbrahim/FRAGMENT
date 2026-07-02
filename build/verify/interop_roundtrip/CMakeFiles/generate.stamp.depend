@@ -1,6 +1,6 @@
 # CMake generation dependency list for this directory.
-C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/CMakeFiles/4.2.1/CMakeCUDACompiler.cmake
-C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/verify/interop_roundtrip/CMakeLists.txt
+C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/CMakeFiles/4.2.1/CMakeCUDACompiler.cmake
+C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/verify/interop_roundtrip/CMakeLists.txt
 C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/CMakeCUDAInformation.cmake
 C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake
 C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/CheckLanguage.cmake
