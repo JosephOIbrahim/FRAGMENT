@@ -1,0 +1,15 @@
+# CMake generation dependency list for this directory.
+C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/CMakeFiles/4.2.1/CMakeCUDACompiler.cmake
+C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/verify/interop_roundtrip/CMakeLists.txt
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/CMakeCUDAInformation.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/CMakeCommonLanguageInclude.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/CheckLanguage.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/Compiler/NVIDIA-CUDA.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/Compiler/NVIDIA.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/FindCUDAToolkit.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/FindPackageMessage.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/FindVulkan.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/Platform/Windows-MSVC.cmake
+C:/Python314/Lib/site-packages/cmake/data/share/cmake-4.2/Modules/Platform/Windows-NVIDIA-CUDA.cmake
