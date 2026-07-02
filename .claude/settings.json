@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Write", "Edit", "Glob", "Grep",
+      "Bash(git add*)", "Bash(git commit*)", "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)",
+      "Bash(cmake*)", "Bash(ctest*)", "Bash(clang-format*)", "Bash(hython*)",
+      "Bash(bash verify/*)", "Bash(python3 verify/*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(git push*)",
+      "Bash(git worktree*)",
+      "WebFetch"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "clang-format -i $CLAUDE_FILE_PATHS 2>/dev/null || true" }
+        ]
+      }
+    ]
+  }
+}
