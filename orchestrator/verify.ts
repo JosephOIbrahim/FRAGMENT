@@ -87,6 +87,13 @@ export function runChecks(harnessRoot: string, worktree: string, checkScript: st
   if (res.signal) {
     return { kind: "crash", signal: res.signal, logTail };
   }
+  // win32: fatal signals surface as exit status, never `signal` — msys encodes
+  // signal<<8 (0xb00 = SIGSEGV); native crashes return NTSTATUS (>= 0x80000000).
+  // Harness exit codes (STAGE) never exceed 128, so status > 128 means crash.
+  if (res.status !== null && res.status > 128) {
+    const WIN_SIG: Record<number, string> = { 0x400: "SIGILL", 0x600: "SIGABRT", 0x800: "SIGFPE", 0xb00: "SIGSEGV" };
+    return { kind: "crash", signal: WIN_SIG[res.status] ?? `win32-status-0x${(res.status >>> 0).toString(16)}`, logTail };
+  }
 
   const evidence = readEvidence(worktree);
   if (res.status === 0) {
