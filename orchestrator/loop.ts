@@ -49,8 +49,13 @@ async function runAgent(role: keyof typeof CONFIG.models, prompt: string, cwd: s
     },
   } as any)) {
     const m = msg as any;
-    if (m.type === "result" && m.subtype === "success") return;
+    if (m.type === "result") {
+      if (m.subtype === "success") return;
+      console.error(`[${role}] agent ended WITHOUT success: ${m.subtype} ${m.result ?? m.error ?? ""}`);
+      return;
+    }
   }
+  console.error(`[${role}] agent stream closed with no result message`);
 }
 
 // ------------------------------------------------------------------ git bits
