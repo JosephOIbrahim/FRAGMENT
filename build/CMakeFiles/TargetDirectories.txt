@@ -1,4 +1,0 @@
-C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/CMakeFiles/hello_check.dir
-C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/CMakeFiles/interop_roundtrip.dir
-C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/CMakeFiles/ALL_BUILD.dir
-C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/CMakeFiles/ZERO_CHECK.dir

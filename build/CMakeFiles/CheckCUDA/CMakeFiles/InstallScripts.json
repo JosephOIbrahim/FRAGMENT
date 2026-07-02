@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/Dev/fragment-harness-v2/.claude/worktrees/m2-vulkan-interop-spike/build/CMakeFiles/CheckCUDA/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

@@ -1,0 +1,7 @@
+build/
+*.pdb
+*.ilk
+*.obj
+CMakeCache.txt
+CMakeFiles/
+node_modules/
