@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Dev\fragment-harness-v2\.claude\worktrees\m1-harness-selftest\build\CMakeFiles\6e3996868b06c015dae9441c228bb9c8\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{03DC1AE3-A6CB-3664-9D6B-6761FECDD0AE}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

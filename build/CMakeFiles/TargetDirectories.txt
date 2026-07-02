@@ -1,0 +1,4 @@
+C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/CMakeFiles/ALL_BUILD.dir
+C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/CMakeFiles/ZERO_CHECK.dir
+C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/verify/interop_roundtrip/CMakeFiles/hello_check.dir
+C:/Dev/fragment-harness-v2/.claude/worktrees/m1-harness-selftest/build/verify/interop_roundtrip/CMakeFiles/interop_roundtrip.dir
