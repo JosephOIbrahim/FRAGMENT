@@ -1,0 +1,20 @@
+{
+    "Plugins": [
+        {
+            "Info": {
+                "Types": {
+                    "CarWashRendererPlugin": {
+                        "bases": [ "HdRendererPlugin" ],
+                        "displayName": "CarWash Experimental",
+                        "priority": 1
+                    }
+                }
+            },
+            "LibraryPath": "CarWashExperimental.dll",
+            "Name": "CarWashExperimental",
+            "ResourcePath": ".",
+            "Root": ".",
+            "Type": "library"
+        }
+    ]
+}

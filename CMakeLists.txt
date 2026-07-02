@@ -56,10 +56,64 @@ if(MSVC)
 endif()
 set_target_properties(interop_roundtrip PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
 
-# M3+: the CarWashExperimental delegate target gets added here once M2 is
-# green. It pulls in the Houdini HDK + USD/Hydra. Kept out until then so the
-# feasibility gate stays fast and self-contained.
-#
-# find_package(Houdini REQUIRED)
-# add_subdirectory(src)        # CarWashExternalBuffer, CarWashVulkanAllocator, delegate
-# add_subdirectory(src/cop)    # Copernicus HDK ingestion node (NOT COP2_Node)
+# ----------------------------------------------------------------------------
+# M3: CarWashExperimental producer side — the exportable-buffer transport.
+# ----------------------------------------------------------------------------
+# Two standalone processes prove the CROSS-PROCESS zero-copy path that M2 proved
+# only within one process: the producer harness exercises CarWashVulkanAllocator
+# (the same engine CarWashExternalBuffer uses) to export a NAMED OPAQUE_WIN32
+# allocation; the importer — the reused M2 consumer, now a SEPARATE process —
+# opens it by name, waits on the exported semaphore, and hashes what came out.
+# hash_contract.h ships in the trusted verify/ tree (restored, always present).
+set(CARWASH_INC
+    "${CMAKE_SOURCE_DIR}/verify/interop_roundtrip"
+    "${CMAKE_SOURCE_DIR}/src/carwash")
+
+add_executable(carwash_producer
+    src/carwash/carwash_producer.cpp
+    src/carwash/CarWashVulkanAllocator.cpp)
+add_executable(carwash_importer
+    src/carwash/carwash_importer.cpp)
+
+foreach(cw_tgt carwash_producer carwash_importer)
+  target_include_directories(${cw_tgt} PRIVATE ${CARWASH_INC})
+  target_link_libraries(${cw_tgt} PRIVATE Vulkan::Vulkan)
+  set_target_properties(${cw_tgt} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
+  if(MSVC)
+    target_compile_options(${cw_tgt} PRIVATE /W4 /Zi)
+    target_compile_definitions(${cw_tgt} PRIVATE VK_USE_PLATFORM_WIN32_KHR NOMINMAX)
+  endif()
+endforeach()
+
+# ----------------------------------------------------------------------------
+# M3: the CarWashExperimental Hydra render delegate PLUGIN (Houdini 21 HDK).
+# ----------------------------------------------------------------------------
+# CarWashExternalBuffer : HdRenderBuffer wraps CarWashVulkanAllocator; the
+# delegate + HdRendererPlugin register so hython can discover and instantiate
+# them. Optional at configure time so the M1/M2 self-tests stay self-contained
+# on a box without the HDK; when HFS is present the plugin builds.
+if(DEFINED ENV{HFS})
+  list(APPEND CMAKE_PREFIX_PATH "$ENV{HFS}/toolkit/cmake")
+endif()
+find_package(Houdini QUIET)
+if(Houdini_FOUND)
+  add_library(CarWashExperimental SHARED
+      src/carwash/CarWashExternalBuffer.cpp
+      src/carwash/CarWashRenderDelegate.cpp
+      src/carwash/CarWashVulkanAllocator.cpp
+      src/carwash/CarWashPluginApi.cpp)
+  target_include_directories(CarWashExperimental PRIVATE ${CARWASH_INC})
+  target_link_libraries(CarWashExperimental PRIVATE Houdini HoudiniThirdParty Vulkan::Vulkan)
+  target_compile_definitions(CarWashExperimental PRIVATE
+      VK_USE_PLATFORM_WIN32_KHR NOMINMAX CARWASH_EXPORTS)
+  set_target_properties(CarWashExperimental PROPERTIES
+      CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON PREFIX "")
+  # Pass INSTDIR explicitly: without it the macro runs `hython -c ...` to find
+  # the user pref dir, and hython's startup banner corrupts the captured path.
+  # We stage the DLL + plugInfo.json ourselves for discovery (see verify driver).
+  houdini_configure_target(CarWashExperimental INSTDIR "${CMAKE_BINARY_DIR}")
+else()
+  message(STATUS "Houdini HDK not found (HFS unset) — CarWashExperimental delegate plugin skipped; transport targets still build.")
+endif()
+
+# M4+: Copernicus HDK ingestion node (NOT COP2_Node) is added here later.

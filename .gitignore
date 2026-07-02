@@ -1,0 +1,9 @@
+# CMake build trees (out-of-source). The M1/M2 checks use build/; the M3 local
+# harness uses bld/ (transport) and configures the HDK plugin into the same
+# tree. None of these are source and must never be committed.
+/bld/
+/bldh/
+/build/
+
+# Transient handshake/round-trip artifacts written by the harness.
+*.json.done
