@@ -23,6 +23,41 @@ Built by an **autonomous agent swarm** that is graded by scripts, never by opini
 
 ---
 
+## Houdini 22.0.504 and CARWASH
+
+On Windows, FRAGMENT builds `fragmentFrameTransport` for use by CARWASH's
+renderer and frame service. The service can verify a captured frame through
+Vulkan and CUDA. The delegate can use `fragment::ExportSlot` for the diagnostic
+`carwashFragmentIntegrity` AOV. It publishes a linear RGBA32_UINT image
+and a timeline semaphore. The consumer waits for an odd value, reads the
+image, and signals the next even value before the producer can reuse it.
+
+**Standalone GPU round-trip.** With MSVC 2022, CMake, the Vulkan SDK, the
+CUDA Toolkit, Git Bash and Python 3 installed, run these commands from the
+repository root in Git Bash. The trusted check compares a 1920×1080 image
+against an independent Python reference and writes `verify/evidence.json`.
+
+```bash
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DFRAGMENT_REQUIRE_CUDA=ON
+bash verify/run_checks.sh "$RANDOM$RANDOM"
+```
+
+**Paired renderer check.** This requires a CARWASH checkout with the December
+H22 integration, including the `carwash_fragment_export_test` and
+`carwash_fragment_import_test` targets. Those changes are currently local
+to the companion repository. With that checkout, use PowerShell:
+
+```powershell
+python verify_carwash.py --no-hosts --carwash ../CARWASH --hfs "C:/Program Files/Side Effects Software/Houdini 22.0.504"
+```
+
+The paired check builds `hdCarWash` and `carwashd` and verifies three 1080p
+GPU clear values in an independent CUDA process. It checks every pixel and
+exercises backpressure and handle reuse. `--no-hosts` stops before installation
+or host startup. Omitting the flag stages the package and runs the fake-backend
+service checks in husk and a separate Solaris session. Host verification of the
+new integrity AOV and the Copernicus consumer are still open.
+
 ## ▶️ Run it (Windows)
 
 Three lines, **one PowerShell window**:

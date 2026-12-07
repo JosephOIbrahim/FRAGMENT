@@ -1,0 +1,5 @@
+/build/
+/node_modules/
+/verify/evidence.json
+/verify/roundtrip.log
+/verify/validation_layer.log
