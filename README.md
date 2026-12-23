@@ -13,7 +13,7 @@ FRAGMENT is an experiment in handing render layers from Vulkan to Copernicus and
 
 <a href="#01-run-it"><img src="assets/readme/run-the-free-check.svg" alt="Run the free check" height="64"></a>
 
-<sub>Experimental · Needs Node.js, Python 3 and Bash. No API key.<br>The GPU work targets Windows 11, Houdini 21 and an RTX 4090.</sub>
+<sub>Experimental · Needs Node.js, Python 3 and Bash. No API key.<br>The GPU work targets Windows 11, Houdini 21 and an RTX 4090. The December preview is for Houdini 22.</sub>
 
 <br>
 
@@ -41,20 +41,20 @@ npm install
 npm run smoke
 ```
 
-The last line should read `SMOKE: ALL PASS`. This tests the harness only. It doesn't touch your GPU.
+The last line should read `SMOKE: ALL PASS`. This tests the harness only. It doesn't render anything, but if `vulkaninfo` is installed, it has to be able to find your GPU.
 
 <br>
 
 **2. Start the agents**
 
-This step costs API credit. In Git Bash, from the same folder:
+This step costs API credit. You also need CMake, a C++ compiler and the Vulkan SDK. In Git Bash, from the same folder:
 
 ```bash
 export ANTHROPIC_API_KEY="your-key"
 npm run run
 ```
 
-It picks up at the first unfinished milestone, and it is safe to stop and start again.
+**A fresh clone starts at M1 and pays for it again,** because the record of finished milestones stays on the computer that ran them. After that, it picks up where it stopped.
 
 <br>
 

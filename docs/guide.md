@@ -36,7 +36,7 @@ Built by an **autonomous agent swarm** that is graded by scripts, never by opini
 Three lines, **one PowerShell window**:
 
 ```powershell
-cd C:\dev\fragment-harness-v2
+cd C:\path\to\FRAGMENT
 $env:ANTHROPIC_API_KEY = "sk-...your-key..."
 & "C:\Program Files\Git\bin\bash.exe" -c 'nohup npm run run > run.log 2>&1 & echo $! > run.pid; echo LAUNCHED'
 ```
